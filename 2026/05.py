@@ -4,18 +4,19 @@ import re
 
 def f(x):
     for c in data.split():
-        if c == "[oct]":
-            yield int(oct(x)[2:])
-        if c == "[bksp]":
-            yield int(str(x)[:-1] or "0")
-        if match := re.search(r"\[(\d+)->(\d+)\]", c):
-            yield int(str(x).replace(match.group(1), match.group(2)))
-        if match := re.search(r"\[/(\d+)\]", c):
-            yield x // int(match.group(1))
-        if match := re.search(r"\[\*(\d+)\]", c):
-            yield x * int(match.group(1))
-        if match := re.search(r"\[(\d+)\]", c):
-            yield int(str(x) + match.group(1))
+        match [*c][1:-1]:
+            case (a,):
+                yield x * 10 + int(a)
+            case "*", a:
+                yield x * int(a)
+            case "/", a:
+                yield x // int(a)
+            case a, "-", ">", b:
+                yield int(str(x).replace(a, b))
+            case "o", *_:
+                yield int(oct(x)[2:])
+            case "b", *_:
+                yield x // 10
 
 
 xs = {0}
