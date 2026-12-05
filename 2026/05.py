@@ -1,7 +1,6 @@
 # Inspired by: https://www.reddit.com/r/adventofcode/s/8zAKL5eBfV
 
 from aocd import data
-import re
 
 
 def f(x):
