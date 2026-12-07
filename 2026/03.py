@@ -12,10 +12,8 @@ S = [
     (x, y)
     for x in d
     for y in d
-    if x != y
-    and x + (y - x).imag - (y - x).real * 1j in d
-    and y + (y - x).imag - (y - x).real * 1j in d
+    if x != y and x + (y - x) * 1j in d and y + (y - x) * 1j in d
 ]
 
-print(len([(x, y) for x, y in S if x.imag == y.imag]) // 2)
+print(len([(x, y) for x, y in S if (x - y).imag == 0]) // 2)
 print(len(S) // 4)
