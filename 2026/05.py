@@ -21,8 +21,9 @@ def f(x):
 
 
 xs = {0}
-for t in range(100):
-    xs |= {y for x in xs for y in f(x) if y <= 9999}
 
-    if t in (2, 99):
-        print(sum(xs))
+for r in (3, 99):
+    for t in range(r):
+        xs |= {y for x in xs for y in f(x) if y <= 9999}
+
+    print(sum(xs))
