@@ -1,24 +1,21 @@
 from aocd import data
 
 
-g = data.splitlines()
-n = len(g)
-d = {(i, j) for i in range(n) for j in range(n) if g[i][j] == "#"}
+d = {
+    j + 1j * i
+    for i, r in enumerate(data.splitlines())
+    for j, c in enumerate(r)
+    if c == "#"
+}
 
-print(
-    sum(
-        (i + k, j) in d and (i, j + k) in d and (i + k, j + k) in d
-        for i, j in d
-        for k in range(1, n)
-    )
-)
+S = [
+    (x, y)
+    for x in d
+    for y in d
+    if x != y
+    and x + (y - x).imag - (y - x).real * 1j in d
+    and y + (y - x).imag - (y - x).real * 1j in d
+]
 
-
-print(
-    sum(
-        (i + k, j + h) in d and (i + h, j - k) in d and (i + k + h, j + h - k) in d
-        for i, j in d
-        for k in range(1, n)
-        for h in range(n)
-    )
-)
+print(len([(x, y) for x, y in S if x.imag == y.imag]) // 2)
+print(len(S) // 4)
