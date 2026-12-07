@@ -5,32 +5,30 @@ import z3
 
 
 data = data.splitlines()
-g = defaultdict(list)
+g = defaultdict(set)
 
 for c in data:
-    a, *b = c.replace(",", " ").replace("-", " ").split()
+    a, *b = c.replace("-", ",").split(",")
 
     for u in b:
-        g[a].append(u)
-        g[u].append(a)
+        g[a].add(u)
+        g[u].add(a)
+
+n = int(len(g) ** 0.5)
 
 
 def f(x):
     s = {x: 0}
-    i = 0
-    while len(s) < len(g):
-        i += 1
+    for step in range(n * 2):
         z = {y for u in s for y in g[u] if y not in s}
-        s |= {y: i for y in z}
+        s |= {y: step + 1 for y in z}
     return s
 
 
 d = {i: f(i) for i in g}
 print(min(g.keys(), key=lambda i: max(d[i].values())))
 
-md = max(max(dg.values()) for dg in d.values())
-c = [i for i in d if max(d[i].values()) == md]
-n = int(len(g) ** 0.5)
+c = [i for i in g if len(g[i]) == 2]
 
 xs, ys, ux, uy = z3.Ints("xs ys ux uy")
 cb = z3.Bools(" ".join(f"c{i}x c{i}y" for i in range(4)))
