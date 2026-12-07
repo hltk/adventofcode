@@ -1,14 +1,12 @@
 from aocd import data
 from collections import Counter
+from math import prod
 
 data = data.splitlines()
 
 
-x, y, z = list(x for x, _ in Counter(data).most_common(3))
+s = [int(x) for x, y in Counter(data).most_common()]
+x, y, z = s[:3]
 
-print(int(x) * int(y) * int(z))
-
-
-x, y, z = [x for x, _ in sorted(Counter(data).items(), key=lambda x: x[1])][:3]
-
-print(int(x) * int(y) * int(z))
+print(prod(s[:3]))
+print(prod(s[-3:]))
