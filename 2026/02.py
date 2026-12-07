@@ -1,19 +1,13 @@
 from aocd import data
+from functools import reduce
 
 
 S = "roygbv"
 
 
-data = [S.index(c) for c in data]
+data = ["roygbv".index(c) for c in data]
 
-data = [*data]
-i = 0
-
-
-for c in data:
-    i += 6 - (i - c) % 6
-
-print(i)
+print(reduce(lambda i, c: i + 6 - (i - c) % 6, data, 0))
 
 
 i = 0
