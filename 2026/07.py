@@ -25,5 +25,4 @@ s.check()
 m = s.model()
 
 for k in ("SHOVEL", "X"):
-    z = dv[k]
-    print(f"{m[z[0]]},{m[z[1]]}")
+    print(f"{m[dv[k][0]]},{m[dv[k][1]]}")
