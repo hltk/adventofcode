@@ -5,7 +5,7 @@ def f(b):
     return next(
         k
         for k in range(1, len(b) + 1)
-        if all(len({*b[i::k]} - {"?"}) < 2 for i in range(k))
+        if all(len({*b[i::k], "?"}) < 3 for i in range(k))
     )
 
 
